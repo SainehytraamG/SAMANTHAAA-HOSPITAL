@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prescribe</title>
+
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+}
+body {
+    background: url("SAMMM.jpg") no-repeat center/cover;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.box {
+    width: 350px;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+}
+input, textarea, button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>💊 Prescribe Medicine</h2>
+
+<input id="name" placeholder="Patient Name">
+<textarea id="med" placeholder="Medicines"></textarea>
+
+<button onclick="save()">Save</button>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+function save() {
+    localStorage.setItem("prescription",
+        JSON.stringify({ name: name.value, medicine: med.value })
+    );
+    alert("Prescription Saved");
+}
+
+function back() {
+    window.location.href = "doctor-dashboard.html";
+}
+</script>
+</body>
+</html>

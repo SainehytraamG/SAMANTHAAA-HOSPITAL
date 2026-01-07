@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointments</title>
+
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+}
+body {
+    background: url("SAMMM.jpg") no-repeat center/cover;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.box {
+    width: 400px;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+}
+li {
+    margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>📅 Appointments</h2>
+<ul id="list"></ul>
+
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("patients")) || [];
+let ul = document.getElementById("list");
+
+data.forEach(p => {
+    let li = document.createElement("li");
+    li.innerText = `${p.time} - ${p.name} (${p.disease})`;
+    ul.appendChild(li);
+});
+
+function back() {
+    window.location.href = "doctor-dashboard.html";
+}
+</script>
+</body>
+</html>

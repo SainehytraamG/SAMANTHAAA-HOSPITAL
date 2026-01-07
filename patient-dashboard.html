@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient Dashboard</title>
+
+<!-- 🔥 THIS LINE IS MUST -->
+<link rel="stylesheet" href="common.css">
+
+</head>
+<body>
+
+<div class="overlay">
+    <div class="box">
+        <h2>🧑‍🦱 Patient Dashboard</h2>
+        <p>Welcome Patient</p>
+
+        <input id="pname" placeholder="Patient Name">
+        <input id="page" placeholder="Age">
+        <input id="disease" placeholder="Disease">
+        <input id="time" placeholder="Appointment Time">
+
+        <button onclick="book()">Book Appointment</button>
+        <button onclick="view()">View Prescription</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script>
+function book() {
+    let patient = {
+        name: pname.value,
+        age: page.value,
+        disease: disease.value,
+        time: time.value
+    };
+
+    let list = JSON.parse(localStorage.getItem("patients")) || [];
+    list.push(patient);
+    localStorage.setItem("patients", JSON.stringify(list));
+
+    alert("Appointment Booked");
+}
+
+function view() {
+    window.location.href = "patient-view.html";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

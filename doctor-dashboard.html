@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doctor Dashboard</title>
+
+<!-- 🔥 IMPORTANT: LINK CSS -->
+<link rel="stylesheet" href="common.css">
+
+</head>
+<body>
+
+<div class="overlay">
+    <div class="box">
+        <h2>👨‍⚕️ Doctor Dashboard</h2>
+        <p>Welcome Doctor</p>
+
+        <button onclick="go('view-patients.html')">View Patients</button>
+        <button onclick="go('appointments.html')">Check Appointments</button>
+        <button onclick="go('prescribe.html')">Prescribe Medicines</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script>
+function go(page) {
+    window.location.href = page;
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
